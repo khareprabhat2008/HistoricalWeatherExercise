@@ -21,7 +21,7 @@
 
 ## Frontend guidelines
 
-- Keep Angular 20 conventions in `HistoricalWeather-UI/`.
+- Keep Angular 22 conventions in `HistoricalWeather-UI/`.
 - Use existing Angular modules, components, services, and scripts rather than introducing a separate frontend framework.
 - Run frontend formatting and tests through the scripts in `package.json`.
 
