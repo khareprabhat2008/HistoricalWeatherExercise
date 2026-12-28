@@ -13,7 +13,8 @@ A .NET API and Angular UI that read dates from `dates.txt`, fetch historical wea
 ## Prerequisites
 
 - .NET 10 SDK
-- Node.js `^22.22.3`, `^24.15.0`, or `>=26.0.0` and npm 10.9.2 or later
+- Node.js `^22.22.3`, `^24.15.0`, or `>=26.0.0`
+- npm 10.9.2 (the version declared in `HistoricalWeather-UI/package.json`)
 - Network access to the Open-Meteo archive API for dates not present in the local cache
 
 The API does not require an API key.
