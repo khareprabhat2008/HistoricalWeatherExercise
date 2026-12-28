@@ -1,53 +1,63 @@
-# Weather Exercise
+# Historical Weather
 
-A small app that reads dates from a file, fetches historical weather for Dallas, TX from the [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), and shows the results in a web page.
-
-**Status:** in progress. The projects are set up; features are being added in small commits.
+A .NET API and Angular UI that read dates from `dates.txt`, fetch historical weather for Dallas from the [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), store successful results locally, and display them in a page.
 
 ## Projects
 
 | Project | Purpose |
 |---|---|
-| `Weather.Api` | ASP.NET Core backend (.NET 10) |
-| `weather-ui` | Angular 20 frontend |
-| `Weather.Tests` | xUnit tests |
+| `HistorialWeatherExercise/HistoricalWeather.Api.csproj` | ASP.NET Core API targeting .NET 10 |
+| `HistoricalWeather-UI/` | Angular 22 UI |
+| `HistoricalWeather.Tests/` | xUnit tests |
 
 ## Prerequisites
 
-- Visual Studio 2026 with the **ASP.NET and web development** and **Node.js development** workloads
 - .NET 10 SDK
-- Node.js 20.19+, 22.12+ or 24
+- Node.js `^22.22.3`, `^24.15.0`, or `>=26.0.0` and npm 10.9.2 or later
+- Network access to the Open-Meteo archive API for dates not present in the local cache
 
-No API key is required.
+The API does not require an API key.
 
-## Run from Visual Studio
+## Run the backend
 
-1. Open the solution file.
-2. Right-click the solution and choose **Configure Startup Projects > Multiple startup projects**.
-3. Set `Weather.Api` and `weather-ui` to **Start**.
-4. Press **F5**.
+From the repository root, start the HTTP launch profile:
 
-## Run from a terminal
-
-Backend:
-
-```bash
-cd Weather.Api
-dotnet run
+```powershell
+dotnet run --project .\HistorialWeatherExercise\HistoricalWeather.Api.csproj --launch-profile http
 ```
 
-Frontend, in a second terminal:
+The API listens at `http://localhost:5191`. The weather endpoint is `http://localhost:5191/api/weather`.
 
-```bash
-cd weather-ui
+## Run the UI
+
+In a separate terminal, install dependencies and start the Angular development server:
+
+```powershell
+Set-Location .\HistoricalWeather-UI
 npm install
 npm start
 ```
 
-Open the address that `npm start` prints.
+Open `http://127.0.0.1:55993`. Keep the backend running: the Angular development proxy forwards `/api` requests to `http://localhost:5191`.
 
-## Run the tests
+## Assumptions
 
-```bash
-dotnet test Weather.Tests
+- The API reads dates from `HistorialWeatherExercise/dates.txt` relative to the API content root. The supplied file has three valid date formats and one invalid date.
+- Valid dates are requested individually from Open-Meteo. The configured location is Dallas, Texas (latitude 32.78, longitude -96.8); request timezone is UTC.
+- Successful daily results are stored as `weather-data/yyyy-MM-dd.json` under the API content root and are reused on later requests.
+- The API base URL and coordinates are configured in `HistorialWeatherExercise/appsettings.json`; the development proxy uses the HTTP backend port from the `http` launch profile.
+
+## Tests
+
+Run the backend tests from the repository root:
+
+```powershell
+dotnet test .\HistoricalWeather.Tests\HistoricalWeather.Tests.csproj
+```
+
+Run the UI build and tests from `HistoricalWeather-UI/`:
+
+```powershell
+npm run build
+npm test
 ```

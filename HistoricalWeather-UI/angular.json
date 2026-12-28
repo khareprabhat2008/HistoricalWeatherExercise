@@ -74,14 +74,12 @@
           },
           "defaultConfiguration": "development",
           "options": {
-            "port": 55993
+            "port": 55993,
+            "proxyConfig": "proxy.conf.json"
           }
         },
         "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "karmaConfig": "karma.conf.js"
-          }
+          "builder": "@angular/build:unit-test"
         }
       }
     }
