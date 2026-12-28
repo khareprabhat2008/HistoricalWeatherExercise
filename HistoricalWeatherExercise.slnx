@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="HistorialWeatherExercise/HistoricalWeather.Api.csproj" />
+  <Project Path="HistoricalWeather-UI/HistoricalWeather-UI.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="HistoricalWeather.Tests/HistoricalWeather.Tests.csproj" />
+</Solution>
