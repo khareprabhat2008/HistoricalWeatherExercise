@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
 import { Subject } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './app';
@@ -42,7 +41,6 @@ describe('App', () => {
     responseSubject = new Subject<WeatherResponse>();
 
     await TestBed.configureTestingModule({
-      imports: [RouterModule.forRoot([])],
       declarations: [App],
       providers: [
         {

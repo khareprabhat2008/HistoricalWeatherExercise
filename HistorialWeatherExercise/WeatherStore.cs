@@ -45,11 +45,6 @@ public class WeatherStore
         }
     }
 
-    public Task<DailyWeather?> LoadAsync(
-        DateOnly date,
-        CancellationToken cancellationToken = default)
-        => ReadAsync(date, cancellationToken);
-
     public virtual async Task SaveAsync(
         DailyWeather weather,
         CancellationToken cancellationToken = default)
@@ -65,20 +60,6 @@ public class WeatherStore
 
         File.Move(temporaryPath, path, overwrite: true);
     }
-
-    public Task SaveAsync(
-        DateOnly date,
-        double? minTemp,
-        double? maxTemp,
-        double? precipitation,
-        CancellationToken cancellationToken = default)
-        => SaveAsync(new DailyWeather
-        {
-            Date = date,
-            MinTemperature = minTemp,
-            MaxTemperature = maxTemp,
-            PrecipitationSum = precipitation
-        }, cancellationToken);
 
     private string GetFilePath(DateOnly date)
         => Path.Combine(_directory, date.ToString("yyyy-MM-dd") + ".json");

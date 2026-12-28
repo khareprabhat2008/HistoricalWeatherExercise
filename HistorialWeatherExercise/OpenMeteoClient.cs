@@ -62,7 +62,7 @@ public class OpenMeteoClient
 
         var requestUri = $"?latitude={latitude}&longitude={longitude}" +
             $"&start_date={dateText}&end_date={dateText}" +
-            "&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&timezone=UTC";
+            "&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&timezone=auto";
 
         using var response = await _httpClient.GetAsync(requestUri, cancellationToken);
         if (!response.IsSuccessStatusCode)

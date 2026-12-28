@@ -12,10 +12,6 @@ public sealed record WeatherResponse(
     IReadOnlyList<WeatherResult> Results,
     IReadOnlyList<InvalidDate> Errors);
 
-public sealed record WeatherServiceResult(
-    IReadOnlyList<WeatherResult> Results,
-    IReadOnlyList<InvalidDate> Errors);
-
 public class WeatherService
 {
     private readonly WeatherStore _store;
@@ -32,10 +28,6 @@ public class WeatherService
         _datesFilePath = datesFilePath;
     }
 
-    public Task<WeatherResponse> GetWeatherAsync(
-        CancellationToken cancellationToken = default)
-        => GetAsync(cancellationToken);
-
     public async Task<WeatherResponse> GetAsync(
         CancellationToken cancellationToken = default)
     {
@@ -44,9 +36,11 @@ public class WeatherService
         {
             lines = await File.ReadAllLinesAsync(_datesFilePath, cancellationToken);
         }
-        catch (IOException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            lines = [];
+            return new WeatherResponse(
+                [],
+                [new InvalidDate(Path.GetFileName(_datesFilePath), "Unable to read dates file")]);
         }
 
         var parsed = DateParser.Parse(lines);
@@ -117,12 +111,5 @@ public class WeatherService
         }
 
         return new WeatherResponse(results, parsed.Errors);
-    }
-
-    public async Task<WeatherServiceResult> ProcessAsync(
-        CancellationToken cancellationToken = default)
-    {
-        var response = await GetAsync(cancellationToken);
-        return new WeatherServiceResult(response.Results, response.Errors);
     }
 }

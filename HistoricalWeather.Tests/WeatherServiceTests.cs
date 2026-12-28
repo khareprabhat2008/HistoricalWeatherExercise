@@ -5,6 +5,32 @@ namespace HistoricalWeather.Tests;
 public sealed class WeatherServiceTests
 {
     [Fact]
+    public async Task GetAsyncReturnsErrorWhenDatesFileIsMissing()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+
+        try
+        {
+            var service = new WeatherService(
+                new WeatherStore(Path.Combine(directory, "weather-data")),
+                new TimeoutOnceOpenMeteoClient(),
+                Path.Combine(directory, "dates.txt"));
+
+            var response = await service.GetAsync();
+
+            Assert.Empty(response.Results);
+            var error = Assert.Single(response.Errors);
+            Assert.Equal("dates.txt", error.Input);
+            Assert.Equal("Unable to read dates file", error.Message);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task GetAsyncContinuesAfterOpenMeteoTimeoutForOneDate()
     {
         var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
